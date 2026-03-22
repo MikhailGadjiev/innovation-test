@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: Инновационный потенциал личности</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Карточка теста */
+        .test-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        /* Шапка */
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .header h1 span {
+            font-size: 36px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .stats-badge {
+            background: rgba(255,255,255,0.2);
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-size: 13px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        /* Инструкция */
+        .instruction {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .scale {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .scale-item {
+            text-align: center;
+            flex: 1;
+            min-width: 60px;
+            padding: 8px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .scale-number {
+            font-weight: bold;
+            font-size: 18px;
+            color: #2a5298;
+        }
+
+        .scale-label {
+            font-size: 11px;
+            color: #6c757d;
+        }
+
+        /* Вопросы */
+        .questions-section {
+            padding: 20px 40px;
+        }
+
+        .question-item {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            transition: all 0.2s ease;
+            border-left: 4px solid #667eea;
+        }
+
+        .question-item:hover {
+            background: #f1f3f5;
+            transform: translateX(4px);
+        }
+
+        .question-text {
+            font-weight: 500;
+            font-size: 16px;
+            color: #1e293b;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .question-number {
+            background: #667eea;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Стили для radio-кнопок */
+        .radio-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .radio-option input {
+            display: none;
+        }
+
+        .radio-option label {
+            display: block;
+            padding: 8px 4px;
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            color: #495057;
+        }
+
+        .radio-option input:checked + label {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+            box-shadow: 0 2px 8px rgba(102,126,234,0.4);
+        }
+
+        .radio-option label:hover {
+            background: #e9ecef;
+            transform: scale(1.02);
+        }
+
+        /* Кнопка */
+        .button-container {
+            padding: 20px 40px 40px;
+            text-align: center;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102,126,234,0.5);
+        }
+
+        .btn-reset {
+            background: #6c757d;
+            margin-left: 15px;
+            box-shadow: none;
+        }
+
+        .btn-reset:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        /* Результат */
+        .result-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .result-score {
+            font-size: 64px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .result-label {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .result-description {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .factor-breakdown {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .factor-item {
+            flex: 1;
+            min-width: 120px;
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .factor-name {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .factor-bar {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .factor-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+            width: 0%;
+        }
+
+        .paradox-note {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3e0;
+            border-left: 4px solid #ffc107;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            margin-top: 30px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .questions-section, .header, .instruction, .button-container {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .radio-option label {
+                font-size: 11px;
+                padding: 6px 2px;
+            }
+            .scale-item {
+                min-width: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="test-card">
+        <div class="header">
+            <h1>
+                <span>🧠</span>
+                Инновационный потенциал личности
+                <span>💡</span>
+            </h1>
+            <p>Оцените свои личностные особенности — узнайте, насколько вы предрасположены к генерации идей</p>
+            <div class="stats-badge">
+                📊 На основе регрессионного анализа | N = 1 012 127 | R² = 0.266
+            </div>
+        </div>
+
+        <div class="instruction">
+            <strong>📋 Как проходить тест?</strong>
+            <div class="scale">
+                <div class="scale-item"><div class="scale-number">1</div><div class="scale-label">Совсем не про меня</div></div>
+                <div class="scale-item"><div class="scale-number">2</div><div class="scale-label">Скорее не про меня</div></div>
+                <div class="scale-item"><div class="scale-number">3</div><div class="scale-label">Нечто среднее</div></div>
+                <div class="scale-item"><div class="scale-number">4</div><div class="scale-label">Скорее про меня</div></div>
+                <div class="scale-item"><div class="scale-number">5</div><div class="scale-label">Точно про меня</div></div>
+            </div>
+        </div>
+
+        <div class="questions-section" id="questions-container">
+            <!-- вопросы будут добавлены через JS -->
+        </div>
+
+        <div class="button-container">
+            <button class="btn-submit" id="submitBtn">🔮 Узнать мой инновационный потенциал</button>
+            <button class="btn-submit btn-reset" id="resetBtn">🔄 Пройти заново</button>
+        </div>
+    </div>
+
+    <div class="result-card" id="resultCard">
+        <div class="result-header">
+            <div class="result-score" id="resultScore">0</div>
+            <div class="result-label" id="resultLabel">---</div>
+        </div>
+        <div class="result-description" id="resultDescription"></div>
+        <div id="factorBreakdown" class="factor-breakdown"></div>
+        <div class="paradox-note" id="paradoxNote"></div>
+    </div>
+    <footer>
+        ⚡ Тест создан на основе эмпирической модели психологии инноваций | Вопросы основаны на значимых предикторах регрессионного анализа
+    </footer>
+</div>
+
+<script>
+    // Данные вопросов (20 штук) с весами из регрессии
+    const questions = [
+        { text: "Я быстро понимаю новые вещи", coef: 0.1525, factor: "Открытость опыту" },
+        { text: "Я много размышляю, прежде чем принять решение", coef: 0.1512, factor: "Открытость опыту" },
+        { text: "Я требователен к себе в работе", coef: 0.0872, factor: "Добросовестность" },
+        { text: "Я использую сложные слова в речи", coef: 0.0827, factor: "Открытость опыту" },
+        { text: "У меня богатый словарный запас", coef: 0.0735, factor: "Открытость опыту" },
+        { text: "Я не против быть в центре внимания", coef: 0.0486, factor: "Экстраверсия" },
+        { text: "Я умею создать комфортную атмосферу для других", coef: 0.0478, factor: "Доброжелательность" },
+        { text: "Я обращаю внимание на детали", coef: 0.0710, factor: "Добросовестность" },
+        { text: "Я часто забываю положить вещи на место", coef: 0.0446, factor: "Добросовестность" },
+        { text: "Я часто чувствую подавленность", coef: 0.0203, factor: "Нейротизм (продуктивный)" },
+        { text: "Меня не очень интересуют чужие проблемы", coef: 0.0372, factor: "Доброжелательность" },
+        { text: "Я легко начинаю разговоры с незнакомцами", coef: 0.0337, factor: "Экстраверсия" },
+        { text: "У меня часто бывает творческий беспорядок", coef: 0.0259, factor: "Добросовестность" },
+        { text: "Я душа компании", coef: 0.0401, factor: "Экстраверсия" },
+        { text: "Я чувствую эмоции других людей", coef: 0.0271, factor: "Доброжелательность" },
+        { text: "Я расслаблен большую часть времени", coef: 0.0264, factor: "Нейротизм (продуктивный)" },
+        { text: "Я немногословен (мало говорю)", coef: 0.0241, factor: "Экстраверсия" },
+        { text: "У меня часто меняется настроение", coef: 0.0155, factor: "Нейротизм (продуктивный)" },
+        { text: "Мне интересны другие люди", coef: 0.0194, factor: "Доброжелательность" },
+        { text: "Я следую расписанию и планам", coef: -0.0183, factor: "Добросовестность" }
+    ];
+
+    // Хранение ответов пользователя
+    let userAnswers = new Array(20).fill(3); // по умолчанию 3
+
+    // Функция рендеринга вопросов
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+        questions.forEach((q, idx) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question-item';
+            questionDiv.innerHTML = `
+                <div class="question-text">
+                    <span class="question-number">${idx + 1}</span>
+                    <span>${q.text}</span>
+                </div>
+                <div class="radio-group" data-qidx="${idx}">
+                    ${[1,2,3,4,5].map(val => `
+                        <div class="radio-option">
+                            <input type="radio" name="q${idx}" id="q${idx}_${val}" value="${val}" ${userAnswers[idx] === val ? 'checked' : ''}>
+                            <label for="q${idx}_${val}">${val}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            container.appendChild(questionDiv);
+
+            // Добавляем слушатели на radio
+            const radios = questionDiv.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (e.target.checked) {
+                        userAnswers[idx] = parseInt(e.target.value);
+                    }
+                });
+            });
+        });
+    }
+
+    // Расчет взвешенного балла
+    function calculateScores() {
+        let weightedSum = 0;
+        let maxPossible = 0;
+        let minPossible = 0;
+        let factorScores = {};
+
+        // Инициализация факторов
+        questions.forEach(q => {
+            if (!factorScores[q.factor]) {
+                factorScores[q.factor] = { sum: 0, totalWeight: 0, count: 0 };
+            }
+        });
+
+        for (let i = 0; i < questions.length; i++) {
+            const q = questions[i];
+            const answer = userAnswers[i]; // 1-5
+            const coef = q.coef;
+            // Центрируем ответ: -2..+2
+            const centered = answer - 3;
+            const contribution = centered * coef;
+            weightedSum += contribution;
+
+            // Для факторов
+            factorScores[q.factor].sum += contribution;
+            factorScores[q.factor].totalWeight += Math.abs(coef) * 2; // нормировка
+            factorScores[q.factor].count++;
+
+            // Расчет min/max для нормализации
+            maxPossible += (5 - 3) * Math.max(coef, 0) + (1 - 3) * Math.min(coef, 0);
+            minPossible += (1 - 3) * Math.max(coef, 0) + (5 - 3) * Math.min(coef, 0);
+        }
+
+        // Нормализация от 0 до 100
+        let normalizedScore = 0;
+        if (maxPossible !== minPossible) {
+            normalizedScore = ((weightedSum - minPossible) / (maxPossible - minPossible)) * 100;
+        }
+        normalizedScore = Math.min(100, Math.max(0, normalizedScore));
+
+        // Нормализация факторов
+        const factorPercentages = {};
+        for (const [factor, data] of Object.entries(factorScores)) {
+            let factorMin = -data.totalWeight;
+            let factorMax = data.totalWeight;
+            if (factorMax !== factorMin) {
+                let pct = ((data.sum - factorMin) / (factorMax - factorMin)) * 100;
+                factorPercentages[factor] = Math.min(100, Math.max(0, pct));
+            } else {
+                factorPercentages[factor] = 50;
+            }
+        }
+
+        return { weightedSum, normalizedScore, factorPercentages };
+    }
+
+    // Получение интерпретации
+    function getInterpretation(score) {
+        if (score >= 80) {
+            return {
+                label: "🚀 Инновационный лидер",
+                description: "Ваш профиль максимально близок к эмпирическому портрету инноватора. Вы обладаете высокой когнитивной гибкостью, глубиной рефлексии и способностью превращать сложные эмоции в продуктивные идеи. Ваша суперсила — умение быстро понимать суть и доводить идеи до совершенства."
+            };
+        } else if (score >= 65) {
+            return {
+                label: "💡 Высокий инновационный потенциал",
+                description: "У вас отличные задатки для генерации идей. Вы хорошо сочетаете аналитическое мышление с креативностью. Обратите внимание на развитие эмпатии как инструмента — это поможет вам создавать решения, которые действительно нужны людям."
+            };
+        } else if (score >= 45) {
+            return {
+                label: "🌱 Средний потенциал",
+                description: "У вас есть все необходимые качества, но некоторые привычки могут сдерживать ваш инновационный потенциал. Попробуйте больше рефлексировать, позволить себе «творческий беспорядок» и не бояться быть в центре внимания, когда делитесь идеями."
+            };
+        } else if (score >= 25) {
+            return {
+                label: "📘 Потенциал в развитии",
+                description: "Ваш стиль ближе к исполнительскому, чем к генераторскому. Это не хорошо и не плохо — инновации нуждаются и в тех, кто воплощает идеи. Если хотите развить креативность, начните с малого: больше рефлексируйте, задавайте вопросы «почему?» и не бойтесь экспериментировать."
+            };
+        } else {
+            return {
+                label: "🏛️ Мастер структуры и порядка",
+                description: "Вы цените стабильность, порядок и предсказуемость. Это важные качества для реализации инноваций! Ваш вклад в инновационный процесс — способность доводить идеи до конца, обеспечивать качество и надежность. Попробуйте иногда выходить за рамки привычного — это расширит ваш инструментарий."
+            };
+        }
+    }
+
+    // Парадоксальная заметка
+    function getParadoxNote(score, factorPercentages) {
+        let note = "🔍 <strong>Интересный факт из нашего исследования:</strong><br>";
+        if (factorPercentages["Доброжелательность"] && factorPercentages["Доброжелательность"] > 60) {
+            note += "• Вы высоко цените чувства других, но при этом сохраняете дистанцию — это «эмпатия без выгорания», ключевая черта инноваторов.<br>";
+        }
+        if (factorPercentages["Добросовестность"] && factorPercentages["Добросовестность"] > 60) {
+            note += "• Вы аккуратны в деталях, но при этом не любите жесткие расписания — «порядок в деталях, хаос во времени».<br>";
+        }
+        if (factorPercentages["Нейротизм (продуктивный)"] && factorPercentages["Нейротизм (продуктивный)"] > 50) {
+            note += "• Ваша эмоциональная сложность (меланхолия, перепады настроения) может быть ресурсом для глубины рефлексии, а не помехой.<br>";
+        }
+        if (score > 70 && factorPercentages["Экстраверсия"] && factorPercentages["Экстраверсия"] < 40) {
+            note += "• Интересно: при высоком инновационном потенциале вы не склонны к экстраверсии. Это подтверждает, что инноваторами могут быть и интроверты!<br>";
+        }
+        if (note === "🔍 <strong>Интересный факт из нашего исследования:</strong><br>") {
+            note += "• Исследование показывает, что инновационность не сводится к одному типу личности. Ваш уникальный профиль — это комбинация, которая работает именно для вас!";
+        }
+        return note;
+    }
+
+    // Обновление результата
+    function updateResult() {
+        const { normalizedScore, factorPercentages } = calculateScores();
+        const interpretation = getInterpretation(normalizedScore);
+        
+        document.getElementById('resultScore').innerHTML = Math.round(normalizedScore);
+        document.getElementById('resultLabel').innerHTML = interpretation.label;
+        document.getElementById('resultDescription').innerHTML = interpretation.description;
+        
+        // Факторная визуализация
+        const factorContainer = document.getElementById('factorBreakdown');
+        factorContainer.innerHTML = '';
+        for (const [factor, pct] of Object.entries(factorPercentages)) {
+            const factorDiv = document.createElement('div');
+            factorDiv.className = 'factor-item';
+            factorDiv.innerHTML = `
+                <div class="factor-name">${factor}</div>
+                <div class="factor-bar"><div class="factor-fill" style="width: ${pct}%"></div></div>
+                <div style="font-size:12px; color:#6c757d">${Math.round(pct)}%</div>
+            `;
+            factorContainer.appendChild(factorDiv);
+        }
+        
+        // Парадоксальная заметка
+        document.getElementById('paradoxNote').innerHTML = getParadoxNote(normalizedScore, factorPercentages);
+        
+        // Показываем карточку результата
+        document.getElementById('resultCard').style.display = 'block';
+        
+        // Прокрутка к результату
+        document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    
+    // Сброс всех ответов
+    function resetTest() {
+        userAnswers = new Array(20).fill(3);
+        renderQuestions();
+        document.getElementById('resultCard').style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    // Инициализация
+    renderQuestions();
+    
+    // Кнопки
+    document.getElementById('submitBtn').addEventListener('click', updateResult);
+    document.getElementById('resetBtn').addEventListener('click', resetTest);
+</script>
+</body>
+</html>
